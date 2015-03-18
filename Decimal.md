@@ -7,7 +7,36 @@ use \Litipk\BigNumbers\Decimal as Decimal;
 
 ## Constructors
 
-TODO
+The `Decimal` class provides many static constructors.
+
+### From any given value:
+The most generic constructor, but also the slowest one.
+```php
+Decimal::create($value, $scale=null)
+```
+ * `$value` : Any PHP native variable that represents a number.
+ * `$scale` : The precision we want (measured in number of digits behind the fixed point).
+
+### From Integers
+```php
+Decimal::fromInteger($intValue, $scale=null)
+```
+
+### From Floating Point Numbers
+```php
+Decimal::fromFloat($fltValue, $scale=null)
+```
+
+### From Strings
+```php
+Decimal::fromString($strValue, $scale=null)
+```
+
+### From other Decimal objects
+Constructs a new Decimal object based on a previous one, but changing it's $scale property.
+```php
+Decimal::fromDecimal(Decimal $b, $scale=null)
+```
 
 ## Binary Operators
 
