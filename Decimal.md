@@ -1,3 +1,5 @@
+The `Decimal` class has been created to make easier handling large numbers inside financial applications without precision loss.
+
 ## Import
 
 To import the `Decimal` class, you must add the following line in the header of your PHP script:
