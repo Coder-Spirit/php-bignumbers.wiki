@@ -40,12 +40,32 @@ Decimal::fromDecimal(Decimal $b, $scale=null)
 
 ## Binary Operators
 
-TODO
+### Addition
+
+### Subtraction
+
+### Multiplication
+
+### Division
+
+### Pow
+
+### Comparisons
 
 ## Unary Operators
 
-TODO
+### Square Root
+
+### Logarithms
+
+### Sign Operations
+
+### "Rounding"
+
 
 ## Property Getters
 
 TODO
+
+## PHP's Native Types Interaction
+
