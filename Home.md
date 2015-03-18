@@ -1,7 +1,7 @@
 ## Requirements
 
 Litipk PHP BigNumbers supports PHP 5.3.x, 5.4.x, 5.5.x, and 5.6.,x
-but also Facebook's [HHVM](http://www.hhvm.com).
+but also Facebook's [HHVM](http://www.hhvm.com). In any case, we recommend to use the latest PHP versions or HHVM.
 
 ## Install Instructions
 
@@ -18,7 +18,7 @@ composer.json file the following text:
 }
 ```
 
-## Basic Usage
+## First Usage Examples
 
 ```php
 <?php
@@ -27,73 +27,42 @@ composer.json file the following text:
 
   /**
    * There are many ways to create Decimal objects.
-   *
-   * We can use the following methods:
-   *
-   *   Decimal::fromInteger
-   *   Decimal::fromFloat
-   *   Decimal::fromString
-   *   Decimal::fromDecimal
-   *
-   *   Decimal::create // this method works as methods fromType, but is more flexible
    */
-
   $ten = Decimal::fromInteger(10);
   $two = Decimal::fromString('2.0');
 
   /**
    * At this moment there are few binary operators
    * that we can use with Decimal objects:
-   *
-   *  $d1->add($d2);
-   *  $d1->sub($d2);
-   *  $d1->mul($d2);
-   *  $d1->div($d2);
    */
-
   $twenty = $ten->mul($two);
-  $forty  = $two->mul(Decimal::fromFloat(20.));
+  $fifty = $twenty->add(Decimal::fromFloat(30.));
 
   /**
    * There are many unary operators too:
-   *
-   * $d1->abs();
-   * $d1->sqrt();
-   * $d1->log10();
-   * $d1->round($scale);
-   * $d1->additiveInverse();
    */
-
   $five  = Decimal::fromInteger(-5)->abs();
-  $six   = Decimal::fromInteger(6)->abs();
-
-  $three = Decimal::fromInteger(9)->sqrt();
-
-  Decimal::fromString('0.06')->round(0)->equals(Decimal::fromString('0'));   // returns true
-  Decimal::fromString('0.06')->round(1)->equals(Decimal::fromString('0.1')); // returns true
-
   $five->additiveInverse()->equals(Decimal::fromInteger(-5)); // returns true
 
   /**
    * You can check many properties of your numbers:
-   *
-   * $d1->isNegative();
-   * $d1->isZero();
-   * $d1->isPositive();
-   * $d1->isInfinite();
-   * $d1->isNaN();
    */
-
   $zero = Decimal::fromInteger(0);
   $zero->isZero(); // Returns true
-
-  $five->div($zero)->isNaN(); // Returns true
-  $zero->div($five)->isNaN(); // Returns false
-
-  $five->additiveInverse()->sqrt()->isNaN(); // Returns true
 ?>
 ```
 
-The documentation is incomplete, if you want to use
-all the features of this package, you can see which
-public methods are declared in the Decimal class.
+## Importing the Litipk\BigNumbers classes
+
+Because Litipk\BigNumbers is distributed through [Composer](https://getcomposer.org) and follows the [PSR-4](http://www.php-fig.org/psr/psr-4/) standard, it uses classes autoloading. If you don't know how to use it, you should read this [section](https://getcomposer.org/doc/01-basic-usage.md#autoloading) of Composer's documentation.
+
+The public classes in the library are:
+ * `Decimal` : With this class you can create numbers with arbitrary precision.
+ * `InfiniteDecimal` : With this class you can deal with infinite values.
+ * `NumConstants` :  If you need using important numerical constants, this class will help you.
+
+To import a specific class, you must add the following line in the header of your PHP script (Change `ClassName` with one of the listed public classes):
+```php
+use \Litipk\BigNumbers\ClassName as ClassName;
+```
+
