@@ -41,16 +41,37 @@ Decimal::fromDecimal(Decimal $b, $scale=null)
 ```
 
 ## Binary Operators
+Remember that all `Decimal` objects are immutable, all operators return new instances rather than modify the object that called the method.
 
 ### Addition
+```php
+// c = a + b
+$c = $a->add($b, $scale); // $a and $b are Decimal objects. $scale is optional.
+```
 
 ### Subtraction
+```php
+// c = a - b
+$c = $a->sub($b, $scale); // $a and $b are Decimal objects. $scale is optional.
+```
 
 ### Multiplication
+```php
+// c = a · b
+$c = $a->mul($b); // $a and $b are Decimal objects. $scale is optional.
+```
 
 ### Division
+```php
+// c = a / b
+$c = $a->div($b); // $a and $b are Decimal objects. $scale is optional.
+```
 
 ### Pow
+```php
+// c = a^b
+$c = $a->pow($b); // $a and $b are Decimal objects. $scale is optional.
+```
 
 ### Comparisons
 
