@@ -46,45 +46,76 @@ Remember that all `Decimal` objects are immutable, all operators return new inst
 ### Addition
 ```php
 // c = a + b
-$c = $a->add($b, $scale); // $a and $b are Decimal objects. $scale is optional.
+$c = $a->add($b, $scale); // $a and $b are Decimal objects. $scale is optional (positive integer).
 ```
 
 ### Subtraction
 ```php
 // c = a - b
-$c = $a->sub($b, $scale); // $a and $b are Decimal objects. $scale is optional.
+$c = $a->sub($b, $scale); // $a and $b are Decimal objects. $scale is optional (positive integer).
 ```
 
 ### Multiplication
 ```php
 // c = a · b
-$c = $a->mul($b); // $a and $b are Decimal objects. $scale is optional.
+$c = $a->mul($b, $scale); // $a and $b are Decimal objects. $scale is optional (positive integer).
 ```
 
 ### Division
 ```php
 // c = a / b
-$c = $a->div($b); // $a and $b are Decimal objects. $scale is optional.
+$c = $a->div($b, $scale); // $a and $b are Decimal objects. $scale is optional (positive integer).
 ```
 
 ### Pow
 ```php
 // c = a^b
-$c = $a->pow($b); // $a and $b are Decimal objects. $scale is optional.
+$c = $a->pow($b, $scale); // $a and $b are Decimal objects. $scale is optional (positive integer).
 ```
+
+If `$b` is 0.5 then is preferable to use the `sqrt` method rather than the `pow` method.
 
 ### Comparisons
 
 ## Unary Operators
 
 ### Square Root
+```php
+$b = $a->sqrt($scale); // $scale is optional (positive integer).
+```
 
 ### Logarithms
+Logarithm with base 10:
+```php
+$b = $a->log10($scale); // $scale is optional (positive integer).
+```
 
 ### Sign Operations
+Absolute value (in this case,the number with positive sign):
+```php
+$b = $a->abs();
+```
+
+Additive inverse (sign change):
+```php
+$b = $a->additiveInverse();
+```
 
 ### "Rounding"
+Classic rounding, finding the closest number with given number of decimal digits:
+```php
+$b = $a->round($scale); // Scale is optional (0 by default, must be a positive integer).
+```
 
+Floor. Finds the closest number with given decimal digits (specified by `$scale`) discarding the ones above the given number:
+```php
+$b = $a->floor($scale); // Scale is optional (0 by default, must be a positive integer).
+```
+
+Ceil. Finds the closest number with given decimal digits (specified by `$scale`) discarding the ones below the given number:
+```php
+$b = $a->ceil($scale); // Scale is optional (0 by default, must be a positive integer).
+```
 
 ## Property Getters
 
