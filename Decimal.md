@@ -39,6 +39,18 @@ Constructs a new Decimal object based on a previous one, but changing it's $scal
 ```php
 Decimal::fromDecimal(Decimal $b, $scale=null)
 ```
+### Infinite Numbers
+Be aware that this methods are only here for convenience, but the recommended way is to directly use the static methods of the [[InfiniteDecimal]] class.
+
+Positive Infinite:
+```php
+$pInfinite = Decimal::getPositiveInfinite();
+```
+
+Negative Infinite:
+```php
+$nInfinite = Decimal::getNegativeInfinite();
+```
 
 ## Binary Operators
 Remember that all `Decimal` objects are immutable, all operators return new instances rather than modify the object that called the method.
@@ -84,6 +96,25 @@ If `$b` is 0.5 then is preferable to use the `sqrt` method rather than the `pow`
 $b = $a->sqrt($scale); // $scale is optional (positive integer).
 ```
 
+### Trigonometric Functions
+Currently, the precision of these functions is bounded by the PI constant precision.
+
+Sinus:
+```php
+$b = $a->sin($scale); // $scale is optional (positive integer).
+```
+
+Cosinus:
+```php
+$b = $a->cos($scale); // $scale is optional (positive integer).
+```
+
+Tangent:
+```php
+$b = $a->tan($scale); // $scale is optional (positive integer).
+```
+
+
 ### Logarithms
 Logarithm with base 10:
 ```php
@@ -117,9 +148,32 @@ Ceil. Finds the closest number with given decimal digits (specified by `$scale`)
 $b = $a->ceil($scale); // Scale is optional (0 by default, must be a positive integer).
 ```
 
-## Property Getters
+## Boolean Properties
+### `isZero`
+```php
+// Scale is optional (null by default). If set, the number is rounded before checking if is zero.
+Decimal::fromString("0")->isZero($scale); // Returns true
+Decimal::fromString("1")->isZero($scale); // Returns false
+Decimal::fromString("0.25")->isZero($scale); // The result depends on $scale.
+```
+### `isPositive`
+```php
+Decimal::fromString("5")->isPositive(); // Returns true
+Decimal::fromString("-5")->isPositive(); // Returns false
+```
+### `isNegative`
+```php
+Decimal::fromString("5")->isNegative(); // Returns false
+Decimal::fromString("-5")->isNegative(); // Returns true
+```
 
-TODO
+### `isInfinite`
+Always returns `false` for `Decimal` objects. Be aware that you can create `InfiniteDecimal` instances from a static method in `Decimal` only for convenience.
+```php
+Decimal::fromString("5")->isInfinite(); // returns false
+Decimal::getPositiveInfinite()->isInfinite(); // returns true. (But it's an InfiniteDecimal object).
+Decimal::getNegativeInfinite()->isInfinite(); // returns true. (But it's an InfiniteDecimal object).
+```
 
 ## PHP's Native Types Interaction
 
