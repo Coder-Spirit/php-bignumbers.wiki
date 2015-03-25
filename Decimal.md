@@ -88,6 +88,18 @@ $c = $a->pow($b, $scale); // $a and $b are Decimal objects. $scale is optional (
 If `$b` is 0.5 then is preferable to use the `sqrt` method rather than the `pow` method.
 
 ### Comparisons
+Equality Comparison. Returns true or false.
+```php
+Decimal::fromString("5")->equals(Decimal::fromInteger(5)); // returns true
+Decimal::fromString("1")->equals(Decimal::fromString("2")); // returns false
+```
+
+"Complete" comparison. Returns -1 if less, 0 if equal and 1 if greater.
+```php
+Decimal::fromInteger(5)->comp(Decimal::fromInteger(1)); // returns 1
+Decimal::fromInteger(1)->comp(Decimal::fromInteger(5)); // returns -1
+Decimal::fromInteger(5)->comp(Decimal::fromInteger(5)); // returns 0
+```
 
 ## Unary Operators
 
