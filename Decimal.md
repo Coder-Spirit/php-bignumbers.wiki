@@ -94,6 +94,12 @@ Decimal::fromString("5")->equals(Decimal::fromInteger(5)); // returns true
 Decimal::fromString("1")->equals(Decimal::fromString("2")); // returns false
 ```
 
+Sign Comparison. Returns true or false.
+```php
+Decimal::fromString("5")->hasSameSign(Decimal::fromString("25")); // returns true
+Decimal::fromString("-5")->hasSameSign(Decimal::fromString("9")); // returns false
+```
+
 "Complete" comparison. Returns -1 if less, 0 if equal and 1 if greater.
 ```php
 Decimal::fromInteger(5)->comp(Decimal::fromInteger(1)); // returns 1
