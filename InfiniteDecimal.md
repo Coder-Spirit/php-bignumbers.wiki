@@ -2,7 +2,7 @@
 
 To import the `InfiniteDecimal` class, you must add the following line in the header of your PHP script:
 ```php
-use \Litipk\BigNumbers\InfiniteDecimal as InfiniteDecimal;
+use Litipk\BigNumbers\InfiniteDecimal;
 ```
 
 ## Constructors
