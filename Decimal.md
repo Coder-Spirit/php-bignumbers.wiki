@@ -4,7 +4,7 @@ The `Decimal` class has been created to make easier handling large numbers insid
 
 To import the `Decimal` class, you must add the following line in the header of your PHP script:
 ```php
-use \Litipk\BigNumbers\Decimal as Decimal;
+use Litipk\BigNumbers\Decimal;
 ```
 
 ## Constructors
